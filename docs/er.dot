@@ -1,0 +1,9 @@
+digraph ER {
+ graph [rankdir=LR, bgcolor=white, nodesep=0.35, ranksep=0.55]; node [shape=record, fontname="DejaVu Sans", fontsize=10, style=filled, fillcolor="#F5F5F5"]; edge [fontname="DejaVu Sans", fontsize=10, arrowhead=none];
+ User [label="{User|PK id\lemail (UQ)\lname\lrole\lpasswordHash\l}"];
+ Film [label="{Film|PK id\ltitle\lduration\l}"];
+ Hall [label="{Hall|PK id\lname (UQ)\lcapacity\l}"];
+ Session [label="{Session|PK id\lFK filmId\lFK hallId\lstartsAt\lprice\l}"];
+ Booking [label="{Booking|PK id\lFK userId\lFK sessionId\lseat\lcreatedAt\lUQ (sessionId, seat)\l}"];
+ {rank=same; User; Film; Hall}; Film -> Session [label="1 : N"]; Hall -> Session [label="1 : N"]; User -> Booking [label="1 : N"]; Session -> Booking [label="1 : N"];
+}
