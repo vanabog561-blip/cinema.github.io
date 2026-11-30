@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import * as c from '../controllers/api.js';
+import { requireAuth,requireRole } from '../middleware/auth.js';
+export const api=Router();
+api.post('/auth/register',c.register);
+api.post('/auth/login',c.login);
+api.get('/films',c.films);
+api.get('/halls',c.halls);
+api.get('/sessions',c.sessions);
+api.get('/sessions/:id/seats',c.seats);
+api.post('/films',requireAuth,requireRole('admin'),c.addFilm);
+api.get('/bookings',requireAuth,c.list);
+api.get('/bookings/:id',requireAuth,c.one);
+api.post('/bookings',requireAuth,c.create);
+api.patch('/bookings/:id',requireAuth,c.update);
+api.delete('/bookings/:id',requireAuth,c.remove);

@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum Role {
+  user
+  admin
+}
+model User {
+  id Int @id @default(autoincrement())
+  email String @unique
+  name String
+  role Role @default(user)
+  passwordHash String
+  bookings Booking[]
+}
+model Film {
+  id Int @id @default(autoincrement())
+  title String
+  duration Int
+  sessions Session[]
+}
+model Hall {
+  id Int @id @default(autoincrement())
+  name String @unique
+  capacity Int
+  sessions Session[]
+}
+model Session {
+  id Int @id @default(autoincrement())
+  filmId Int
+  hallId Int
+  startsAt DateTime
+  price Int
+  film Film @relation(fields: [filmId], references: [id], onDelete: Restrict)
+  hall Hall @relation(fields: [hallId], references: [id], onDelete: Restrict)
+  bookings Booking[]
+  @@index([startsAt])
+}
+model Booking {
+  id Int @id @default(autoincrement())
+  userId Int
+  sessionId Int
+  seat Int
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  @@unique([sessionId, seat])
+  @@index([userId])
+}

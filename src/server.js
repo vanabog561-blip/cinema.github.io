@@ -1,0 +1,13 @@
+import 'dotenv/config';
+import express from 'express';
+import { api } from './routes/api.js';
+import { errors,HttpError } from './middleware/errors.js';
+import { prisma } from './config/db.js';
+if(!process.env.JWT_SECRET || process.env.JWT_SECRET.length<32 || process.env.JWT_SECRET.startsWith('REPLACE_')) throw new Error('Set a random JWT_SECRET');
+const app=express();
+app.use(express.json({limit:'32kb'}));
+app.use('/api',api);
+app.use((req,res,next)=>next(new HttpError(404,'Маршрут не найден')));
+app.use(errors);
+await prisma.$connect();
+app.listen(Number(process.env.PORT||3000),()=>console.log('Cinema API started'));

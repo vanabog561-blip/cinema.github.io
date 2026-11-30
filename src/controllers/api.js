@@ -1,0 +1,16 @@
+import * as auth from '../services/auth.js';
+import * as bookings from '../services/bookings.js';
+import * as catalog from '../services/catalog.js';
+import { wrap } from '../middleware/errors.js';
+export const register=wrap(async(req,res)=>res.status(201).json(await auth.register(req.body)));
+export const login=wrap(async(req,res)=>res.json(await auth.login(req.body)));
+export const list=wrap(async(req,res)=>res.json(await bookings.list(req.user)));
+export const one=wrap(async(req,res)=>res.json(await bookings.one(bookings.parseId(req.params.id),req.user)));
+export const create=wrap(async(req,res)=>res.status(201).json(await bookings.create(req.body,req.user)));
+export const update=wrap(async(req,res)=>res.json(await bookings.update(bookings.parseId(req.params.id),req.body,req.user)));
+export const remove=wrap(async(req,res)=>res.json(await bookings.remove(bookings.parseId(req.params.id),req.user)));
+export const films=wrap(async(req,res)=>res.json(await catalog.films()));
+export const halls=wrap(async(req,res)=>res.json(await catalog.halls()));
+export const sessions=wrap(async(req,res)=>res.json(await catalog.sessions()));
+export const seats=wrap(async(req,res)=>res.json(await catalog.seats(bookings.parseId(req.params.id))));
+export const addFilm=wrap(async(req,res)=>res.status(201).json(await catalog.addFilm(req.body)));
